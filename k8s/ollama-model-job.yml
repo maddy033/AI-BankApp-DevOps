@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ollam-model-job
+  namespace: bankapp
+spec:
+  template:
+    spec: 
+      restartPolicy: OnFailure
+      containers:
+        - name: ollam-model-job
+          image: ollama/ollama:latest
+          env:
+          - name: OLLAMA_HOST
+            value: "http://ollama-service:11434"
+          command: ["ollama", "pull", "tinyllama"]
+
