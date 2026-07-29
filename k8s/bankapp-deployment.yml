@@ -38,7 +38,7 @@ spec:
                 configMapKeyRef:
                   name: bankapp-config-map
                   key: MYSQL_USER
-            - name: MYSQL_ROOT_PASSWORD
+            - name: MYSQL_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: bankapp-secret
