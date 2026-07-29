@@ -1,8 +1,10 @@
 name: DevSecOps Main Pipeline
 
 on:
+  workflow_dispatch:
+
   push:
-    branches: [ main, devsecops, k8s, feat/gitops ]
+    branches: [main, devsecops, k8s, feat/gitops]
     paths-ignore:
       - '**.md'
       - '.gitignore'
@@ -11,7 +13,6 @@ on:
       - 'scripts/**'
 
 permissions:
-  id-token: write
   contents: read
   security-events: write
 
@@ -24,17 +25,9 @@ jobs:
     secrets: inherit
 
   # ============================================================
-  # STAGE 2: Build - Maven + Trivy + ECR Push
+  # STAGE 2: Build, Scan and Push to Docker Hub
   # ============================================================
   build:
     needs: ci
     uses: ./.github/workflows/build.yml
-    secrets: inherit
-
-  # ============================================================
-  # STAGE 3: CD - Deploy + DAST
-  # ============================================================
-  cd:
-    needs: build
-    uses: ./.github/workflows/cd.yml
     secrets: inherit
