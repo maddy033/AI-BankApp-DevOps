@@ -43,7 +43,7 @@ spec:
                 secretKeyRef:
                   name: bankapp-secret
                   key: MYSQL_ROOT_PASSWORD
-            - name: OLLAMA_HOST
+            - name: OLLAMA_URL
               valueFrom:
                 configMapKeyRef:
                   name: bankapp-config-map
