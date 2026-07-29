@@ -9,9 +9,6 @@ on:
         required: true
 
 permissions:
-  contents: read
-
-permissions:
 ##  id-token: write  # Required for OIDC
   contents: read
 
