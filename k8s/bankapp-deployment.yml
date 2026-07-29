@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: bankapp
-          image: trainwithshubham/ai-bankapp:k8s
+          image: mandar0333/ai-bankapp:latest
           ports:
             - containerPort: 8080
           env:

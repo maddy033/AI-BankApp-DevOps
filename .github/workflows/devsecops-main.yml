@@ -2,7 +2,7 @@ name: DevSecOps Main Pipeline
 
 on:
   push:
-    branches: [ main, devsecops, k8s ]
+    branches: [ main, devsecops, k8s, feat/gitops ]
     paths-ignore:
       - '**.md'
       - '.gitignore'
